@@ -1,7 +1,3 @@
-/*
- * La altura del sprite se controla desde el contenedor con la variable
- * --sprite-h (grilla, carrusel y modal usan tamaños distintos).
- */
 .card {
     width: 100%;
     padding: 0.8rem;

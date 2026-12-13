@@ -165,7 +165,6 @@ main {
     text-transform: uppercase;
 }
 
-/* Cuadro de diálogo retro: estados de carga, error, vacío */
 .pullStatus,
 .emptyState {
     position: relative;
