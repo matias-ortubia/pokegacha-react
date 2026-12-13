@@ -1,6 +1,7 @@
 .carousel {
-    position: relative;
-    max-width: 600px;
+    --sprite-h: 19rem;
+    width: 100%;
+    max-width: 36rem;
 }
 
 .carouselTrackContainer {
@@ -9,50 +10,73 @@
 
 .carouselTrack {
     display: flex;
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.3s steps(6);
 }
 
+/* El padding deja lugar al borde pixel, que overflow:hidden recortaría */
 .carouselSlide {
     min-width: 100%;
+    padding: 6px;
     display: flex;
     justify-content: center;
 }
 
-.carouselBtn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    cursor: pointer;
-    padding: 10px;
-    height: 100px;
-    width: 100px;
-    font-size: 3rem;
-    z-index: 1;
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 1.4rem;
 }
 
-.carouselBtn.prev {
-    left: -20px;
+.arrow {
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 0;
+    background: none;
+    font-family: var(--font-pixel);
+    font-size: 1.4rem;
+    color: var(--ink);
+    cursor: pointer;
 }
-.carouselBtn.next {
-    right: -20px;
+
+.arrow:disabled {
+    color: var(--disabled);
+    cursor: default;
+}
+
+.arrow:focus-visible {
+    outline: 3px solid var(--gold);
 }
 
 .carouselDots {
     display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-top: 1.5rem;
+    align-items: center;
+    gap: 0.6rem;
 }
 
 .carouselDot {
-    width: 1.2rem;
-    height: 1.2rem;
-    border-radius: 50%;
-    background-color: #c3bfb6;
+    width: 8px;
+    height: 8px;
+    background-color: var(--disabled);
 }
+
 .carouselDot.active {
-    background-color: #000;
+    width: 12px;
+    height: 12px;
+    background-color: var(--ink);
+}
+
+.counter {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carouselTrack {
+        transition: none;
+    }
 }

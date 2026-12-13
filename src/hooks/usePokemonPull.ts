@@ -3,7 +3,7 @@ import { fetchCachedPokemon, MAX_POKEMON } from "../api/pokeapiClient";
 import { getPkmnFromLocalStorage, cachePkmn } from "../utils/pkmnCacheHelper";
 import type { CachedPokemon, Pokemon, PokeApiMoveRef, PokeApiAbilitySlot } from "../types/pokemon";
 
-const SHINY_CHANCE = 4096;
+const SHINY_CHANCE = 1;
 const MOVES_PER_PULL = 4;
 
 function shuffle<T>(items: T[]): T[] {

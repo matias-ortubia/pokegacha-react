@@ -1,6 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap");
+
 :root {
     font-size: 62.5%;
-    font-family: sans-serif;
+
+    /* Paleta */
+    --ink: #1b1b22;
+    --cream: #fff8e7;
+    --paper: #f2e8cf;
+    --paper-dot: #e2d5b5;
+    --grid-line: #efe4c8;
+    --muted: #5e5848;
+    --muted-light: #c9c2b0;
+    --disabled: #b9ae92;
+    --red: #d62f36;
+    --red-light: #ee6a70;
+    --red-dark: #a3242a;
+    --blue: #1e6bb0;
+    --blue-light: #4e9be0;
+    --blue-dark: #164f85;
+    --gold: #f8d030;
+    --gold-text: #7a5200;
+
+    /* Tipografía */
+    --font-pixel: "Press Start 2P", monospace;
+    --font-body: "Pixelify Sans", sans-serif;
+
+    /* Borde pixel con esquinas escalonadas */
+    --pixel-border: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink);
+    --pixel-border-thin: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink);
+
+    /* Alturas de las barras fijas en mobile */
+    --mobile-nav-h: 0px;
+    --mobile-actions-h: calc(9.1rem + env(safe-area-inset-bottom));
+
+    font-family: var(--font-body);
+    color: var(--ink);
 }
 
 * {
@@ -15,12 +49,14 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--paper-dot) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
 }
 
 #root {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     min-height: 100vh;
 }
 
@@ -31,98 +67,255 @@ body {
     flex: 1;
 }
 
-header {
-    background-color: #e61a23;
+/* ---------- Header ---------- */
+
+.appHeader {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-wrap: wrap;
+    row-gap: 1rem;
+    padding: 1.4rem 1.6rem 0.8rem;
     display: flex;
-    flex-flow: row nowrap;
-    justify-content: center;
-    padding: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--ink);
+    border-bottom: 4px solid var(--red);
 }
 
 .title {
-    font-size: 5rem;
-    color: #fff;
     margin: 0;
+    font-family: var(--font-pixel);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--red);
+    text-shadow: 2px 2px 0 var(--cream);
+    text-transform: uppercase;
 }
 
+/* ---------- Páginas ---------- */
+
 main {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     flex: 1;
+    padding: 1.6rem 2rem calc(var(--mobile-nav-h) + 2.4rem);
 }
+
+.gachaPage {
+    padding-bottom: calc(var(--mobile-nav-h) + var(--mobile-actions-h) + 2.4rem);
+}
+
+.pageToolbar {
+    width: 100%;
+    max-width: 120rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 0.4rem 0 2rem;
+}
+
+.pageTitle {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.pageTitleCount {
+    color: var(--red);
+}
+
+/* ---------- Gacha ---------- */
 
 .gachaButtonsContainer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--mobile-nav-h);
+    z-index: 9;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem;
+    padding: 1.4rem 2rem calc(1.8rem + env(safe-area-inset-bottom));
+    background-color: var(--paper);
+    border-top: 3px solid var(--ink);
+}
+
+.results {
+    width: 100%;
     display: flex;
-    justify-content: center;
-    gap: 4rem;
-    padding: 1.5rem;
-    margin-bottom: 1.7rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
 }
 
-.pullStatus {
-    font-size: 3rem;
+.resultsTitle {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.6;
     text-align: center;
-}
-.pullError {
-    color: #cb2501;
+    text-transform: uppercase;
 }
 
+/* Cuadro de diálogo retro: estados de carga, error, vacío */
+.pullStatus,
 .emptyState {
-    font-size: 2.5rem;
-    text-align: center;
-    padding: 3rem;
-    color: #555;
+    position: relative;
+    width: 100%;
+    max-width: 52rem;
+    margin: 2.4rem 0;
+    padding: 1.8rem 4.4rem 1.8rem 2rem;
+    background-color: var(--cream);
+    box-shadow: var(--pixel-border);
+    font-family: var(--font-pixel);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--ink);
 }
 
-option {
-    font-size: 1.8rem;
+.pullStatus::after,
+.emptyState::after {
+    content: "▼";
+    position: absolute;
+    right: 1.8rem;
+    bottom: 1.6rem;
+    font-size: 1rem;
+    color: var(--red);
+    animation: blink 1s steps(1) infinite;
 }
+
+.pullError {
+    color: var(--red-dark);
+}
+.pullError::after {
+    content: none;
+}
+
+.emptyState span {
+    color: var(--red);
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ---------- Botones ---------- */
 
 .button {
-    border: 2px solid #000;
-    border-radius: 2px;
-    outline: 2px solid #000;
-    outline-offset: 1px;
-    padding: 0.5rem 1rem;
+    height: 5.6rem;
+    padding: 0 2rem;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--font-pixel);
+    font-size: 1.2rem;
+    color: var(--cream);
+    text-transform: uppercase;
     cursor: pointer;
-    color: #fff;
-    font-weight: bold;
-    font-size: 2rem;
+}
+
+.button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 6px;
 }
 
 .button.pull {
-    background-color: #30a7d7;
+    background-color: var(--blue);
+    box-shadow: var(--pixel-border), inset -4px -4px 0 0 var(--blue-dark), inset 4px 4px 0 0 var(--blue-light);
 }
-.button.pull:hover {
-    background-color: #35b2f0;
-}
-.button.pull:disabled {
-    background-color: #9fbfca;
-    cursor: not-allowed;
+
+.button.pull.multi {
+    background-color: var(--red);
+    box-shadow: var(--pixel-border), inset -4px -4px 0 0 var(--red-dark), inset 4px 4px 0 0 var(--red-light);
 }
 
 .button.secondary {
-    background-color: #4dad5b;
+    background-color: var(--cream);
+    color: var(--ink);
+    box-shadow: var(--pixel-border);
 }
-.button.secondary:hover {
-    background-color: #55c765;
+
+.button:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+.button:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+.button:disabled {
+    background-color: var(--disabled);
+    box-shadow: var(--pixel-border);
+    cursor: not-allowed;
+}
+
+option {
+    font-size: 1.6rem;
 }
 
 li {
     list-style: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .pullStatus::after,
+    .emptyState::after {
+        animation: none;
+    }
+}
+
 @media screen and (min-width: 1024px) {
-    main {
-        padding-bottom: 5rem;
+    .appHeader {
+        height: 6.4rem;
+        padding: 0 3.2rem;
+        flex-wrap: nowrap;
     }
 
     .title {
-        font-size: 7rem;
+        font-size: 2rem;
+        text-shadow: 3px 3px 0 var(--cream);
+    }
+
+    main,
+    .gachaPage {
+        padding: 3.2rem 4rem 5rem;
+    }
+
+    .pageTitle {
+        font-size: 1.6rem;
+    }
+
+    .gachaButtonsContainer {
+        position: static;
+        display: flex;
+        justify-content: center;
+        gap: 3.2rem;
+        padding: 0.4rem;
+        margin-bottom: 3.2rem;
+        background: none;
+        border: 0;
     }
 
     .button {
-        font-size: 3rem;
+        font-size: 1.4rem;
+        padding: 0 2.8rem;
+    }
+
+    .resultsTitle {
+        font-size: 1.6rem;
+    }
+
+    .pullStatus,
+    .emptyState {
+        font-size: 1.3rem;
     }
 }
