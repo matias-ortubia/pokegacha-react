@@ -1,12 +1,18 @@
 .pkmnListContainer {
-    margin-top: 2rem;
+    --sprite-h: 16rem;
+    width: 100%;
+    max-width: 34rem;
     display: grid;
-    gap: 5rem;
+    gap: 3.2rem;
+    padding: 0.4rem;
 }
 
 @media screen and (min-width: 1024px) {
     .pkmnListContainer {
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        width: 66vw;
+        --sprite-h: 12rem;
+        max-width: 120rem;
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 21rem));
+        justify-content: center;
+        gap: 3.2rem 2.8rem;
     }
 }

@@ -1,0 +1,41 @@
+.modal {
+    width: 36rem;
+    max-width: calc(100vw - 3.2rem);
+    max-height: calc(100vh - 3.2rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+}
+
+/* Valor literal: algunos navegadores no heredan variables CSS en ::backdrop */
+.modal::backdrop {
+    background-color: rgba(27, 27, 34, 0.72);
+}
+
+.content {
+    --sprite-h: 17rem;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.closeButton {
+    align-self: flex-end;
+    height: 4.4rem;
+    padding: 0 1.4rem;
+    border: 0;
+    background-color: var(--cream);
+    box-shadow: 0 0 0 3px var(--ink);
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    color: var(--ink);
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.closeButton:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
+}

@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import type { ObtainedPokemon, SortOption } from "../types/pokemon";
 import { useObtainedPokemonContext } from "../context/ObtainedPokemonContext";
 import { SortControls } from "../components/SortControls/SortControls";
-import { PokemonList } from "../components/PokemonList/PokemonList";
+import { ObtainedList } from "../components/ObtainedList/ObtainedList";
+import { PokemonModal } from "../components/PokemonModal/PokemonModal";
 import { sortById, sortByName, sortByType, sortByObtainedDate } from "../utils/listHelper";
 
 function applySort(list: ObtainedPokemon[], sortOption: SortOption | null): ObtainedPokemon[] {
@@ -20,17 +21,28 @@ function applySort(list: ObtainedPokemon[], sortOption: SortOption | null): Obta
 export function ObtainedPage() {
     const { obtainedPkmnList } = useObtainedPokemonContext();
     const [sortOption, setSortOption] = useState<SortOption | null>(null);
+    const [selectedPkmn, setSelectedPkmn] = useState<ObtainedPokemon | null>(null);
 
     const sortedList = useMemo(() => applySort(obtainedPkmnList, sortOption), [obtainedPkmnList, sortOption]);
 
     return (
         <main>
-            <SortControls onSortChange={setSortOption} />
+            <div className="pageToolbar">
+                <h2 className="pageTitle">
+                    Collection <span className="pageTitleCount">{obtainedPkmnList.length}</span>
+                </h2>
+                {sortedList.length > 0 && <SortControls onSortChange={setSortOption} />}
+            </div>
+
             {sortedList.length === 0 ? (
-                <p className="emptyState">You still haven't catched any pokemon. Go to the <span>Catch</span> section to get some!</p>
+                <p className="emptyState">
+                    You haven't caught any Pokémon yet. Go to the <span>Catch</span> section to get some!
+                </p>
             ) : (
-                <PokemonList pkmnList={sortedList} />
+                <ObtainedList pkmnList={sortedList} onSelect={setSelectedPkmn} />
             )}
+
+            <PokemonModal pkmn={selectedPkmn} onClose={() => setSelectedPkmn(null)} />
         </main>
     );
 }

@@ -9,6 +9,8 @@ interface PokemonCarouselProps {
 
 const SWIPE_THRESHOLD = 50;
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export function PokemonCarousel({ pkmnList }: PokemonCarouselProps) {
     const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
     const touchStartX = useRef(0);
@@ -22,6 +24,7 @@ export function PokemonCarousel({ pkmnList }: PokemonCarouselProps) {
 
     const handleTouchStart = (e: React.TouchEvent) => {
         touchStartX.current = e.touches[0].clientX;
+        touchEndX.current = e.touches[0].clientX;
     };
 
     const handleTouchMove = (e: React.TouchEvent) => {
@@ -43,12 +46,6 @@ export function PokemonCarousel({ pkmnList }: PokemonCarouselProps) {
 
     return (
         <div className={styles.carousel}>
-            {!isFirstSlide && (
-                <button className={`${styles.carouselBtn} ${styles.prev}`} onClick={goToPrev} aria-label="Anterior">
-                    &lt;
-                </button>
-            )}
-
             <div
                 className={styles.carouselTrackContainer}
                 onTouchStart={handleTouchStart}
@@ -60,27 +57,51 @@ export function PokemonCarousel({ pkmnList }: PokemonCarouselProps) {
                     style={{ transform: `translateX(-${currentSlideIndex * 100}%)` }}
                 >
                     {pkmnList.map((pkmn, index) => (
-                        <div className={styles.carouselSlide} key={`${pkmn.id}-${index}`}>
+                        <div
+                            className={styles.carouselSlide}
+                            key={`${pkmn.id}-${index}`}
+                            aria-hidden={index !== currentSlideIndex}
+                        >
                             <PokemonCard pkmn={pkmn} />
                         </div>
                     ))}
                 </div>
             </div>
 
-            {!isLastSlide && (
-                <button className={`${styles.carouselBtn} ${styles.next}`} onClick={goToNext} aria-label="Siguiente">
-                    &gt;
+            <div className={styles.controls}>
+                <button
+                    type="button"
+                    className={styles.arrow}
+                    onClick={goToPrev}
+                    disabled={isFirstSlide}
+                    aria-label="Previous Pokémon"
+                >
+                    ◀
                 </button>
-            )}
 
-            <div className={styles.carouselDots}>
-                {pkmnList.map((_, index) => (
-                    <span
-                        key={index}
-                        className={`${styles.carouselDot} ${index === currentSlideIndex ? styles.active : ""}`}
-                    />
-                ))}
+                <div className={styles.carouselDots} aria-hidden="true">
+                    {pkmnList.map((_, index) => (
+                        <span
+                            key={index}
+                            className={`${styles.carouselDot} ${index === currentSlideIndex ? styles.active : ""}`}
+                        />
+                    ))}
+                </div>
+
+                <button
+                    type="button"
+                    className={styles.arrow}
+                    onClick={goToNext}
+                    disabled={isLastSlide}
+                    aria-label="Next Pokémon"
+                >
+                    ▶
+                </button>
             </div>
+
+            <p className={styles.counter} aria-live="polite">
+                {pad(currentSlideIndex + 1)} / {pad(pkmnList.length)}
+            </p>
         </div>
     );
 }

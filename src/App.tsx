@@ -6,11 +6,11 @@ import { ObtainedPage } from "./pages/ObtainedPage";
 function App() {
     return (
         <>
-            <header>
+            <header className="appHeader">
                 <h1 className="title">PokeGacha</h1>
+                <Navbar />
             </header>
             <div id="appContainer">
-                <Navbar />
                 <Routes>
                     <Route path="/" element={<GachaPage />} />
                     <Route path="/obtained" element={<ObtainedPage />} />

@@ -1,35 +1,72 @@
 .navbar {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    background-color: #000;
     width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
 }
 
 .navbarButton {
-    width: 15rem;
-    font-size: 2rem;
-    color: #000;
-    background-color: #fff;
-    border: none;
-    padding: 1rem;
-    cursor: pointer;
-    text-align: center;
+    height: 4.4rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    font-family: var(--font-pixel);
+    font-size: 0.9rem;
+    color: var(--muted-light);
     text-decoration: none;
-    display: block;
+    text-transform: uppercase;
 }
+
+.navbarButton:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: -3px;
+}
+
+.icon {
+    width: 1.8rem;
+    height: 1.8rem;
+    fill: currentColor;
+}
+
+.cursor {
+    display: none;
+    color: var(--red);
+}
+
 .active {
-    background-color: #30a7d7;
-    color: #fff;
+    background-color: var(--cream);
+    color: var(--ink);
 }
 
 @media screen and (min-width: 1024px) {
-    .navbarButton {
-        font-size: 2rem;
-        width: 20rem;
+    .navbar {
+        position: static;
+        display: flex;
+        gap: 0.8rem;
+        padding: 0;
+        background: none;
+        width: auto;
     }
-    
-    .navbarButton:hover {
-        background-color: #45d4e7;
+
+    .navbarButton {
+        height: auto;
+        flex-direction: row;
+        gap: 0.8rem;
+        padding: 1.4rem 1.8rem;
+        font-size: 1.1rem;
+    }
+
+    .icon {
+        display: none;
+    }
+
+    .active .cursor {
+        display: inline;
+    }
+
+    .navbarButton:not(.active):hover {
+        color: var(--cream);
     }
 }

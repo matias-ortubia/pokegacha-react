@@ -2,29 +2,30 @@ import type { SortOption } from "../../types/pokemon";
 import styles from "./SortControls.module.css";
 
 interface SortControlsProps {
-    onSortChange: (option: SortOption) => void;
+    onSortChange: (option: SortOption | null) => void;
 }
 
 export function SortControls({ onSortChange }: SortControlsProps) {
     return (
-        <div className={styles.listControlsContainer}>
-            <div className="sortingContainer">
+        <label className={styles.sortControl}>
+            Sort by
+            <span className={styles.selectWrapper}>
                 <select
                     id="sortingSelector"
-                    className={styles.sortingSelector}  
+                    className={styles.sortingSelector}
                     defaultValue=""
                     onChange={(e) => {
                         const value = e.target.value as SortOption | "";
-                        if (value) onSortChange(value);
+                        onSortChange(value || null);
                     }}
                 >
-                    <option className={styles.sortingOption} value="">Sort by</option>
-                    <option className={styles.sortingOption} value="byId">ID</option>
-                    <option className={styles.sortingOption} value="byType">Type</option>
-                    <option className={styles.sortingOption} value="byName">Name</option>
-                    <option className={styles.sortingOption} value="byObtainedDate">Obtained Date</option>
+                    <option value="">Default</option>
+                    <option value="byId">ID</option>
+                    <option value="byType">Type</option>
+                    <option value="byName">Name</option>
+                    <option value="byObtainedDate">Obtained Date</option>
                 </select>
-            </div>
-        </div>
+            </span>
+        </label>
     );
 }

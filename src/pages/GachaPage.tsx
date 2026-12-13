@@ -21,16 +21,20 @@ function useIsMobile() {
 
 export function GachaPage() {
     const [lastPull, setLastPull] = useState<Pokemon[]>([]);
+    // Cambia en cada tirada para que el carrusel vuelva a la primera carta
+    const [pullCount, setPullCount] = useState(0);
     const { singlePull, multiPull } = usePokemonPull();
     const { addPokemon, addPokemonList } = useObtainedPokemonContext();
     const isMobile = useIsMobile();
 
     const isPulling = singlePull.isPending || multiPull.isPending;
+    const hasError = singlePull.isError || multiPull.isError;
 
     const handleSinglePull = () => {
         singlePull.mutate(undefined, {
             onSuccess: (pkmn) => {
                 setLastPull([pkmn]);
+                setPullCount((count) => count + 1);
                 addPokemon(pkmn);
             },
         });
@@ -40,37 +44,49 @@ export function GachaPage() {
         multiPull.mutate(undefined, {
             onSuccess: (pkmnList) => {
                 setLastPull(pkmnList);
+                setPullCount((count) => count + 1);
                 addPokemonList(pkmnList);
             },
         });
     };
 
     return (
-        <main>
-            <div className="gachaView">
-                <div className="gachaButtonsContainer">
-                    <button className="button pull" onClick={handleSinglePull} disabled={isPulling}>
-                        x1 pull
-                    </button>
-                    <button className="button pull" onClick={handleMultiPull} disabled={isPulling}>
-                        x10 pull
-                    </button>
-                </div>
-
-                {isPulling && <p className="pullStatus">Catching Pokémon...</p>}
-
-                {(singlePull.isError || multiPull.isError) && (
-                    <p className="pullStatus pullError">
-                        Something went wrong. Please, try again later.
-                    </p>
-                )}
-
-                {!isPulling && lastPull.length > 0 && (
-                    isMobile && lastPull.length > 1
-                        ? <PokemonCarousel pkmnList={lastPull} />
-                        : <PokemonList pkmnList={lastPull} />
-                )}
+        <main className="gachaPage">
+            <div className="gachaButtonsContainer">
+                <button type="button" className="button pull" onClick={handleSinglePull} disabled={isPulling}>
+                    Pull x1
+                </button>
+                <button type="button" className="button pull multi" onClick={handleMultiPull} disabled={isPulling}>
+                    Pull x10
+                </button>
             </div>
+
+            {isPulling && (
+                <p className="pullStatus" role="status">
+                    Catching Pokémon...
+                </p>
+            )}
+
+            {!isPulling && hasError && (
+                <p className="pullStatus pullError" role="alert">
+                    Something went wrong. Please, try again later.
+                </p>
+            )}
+
+            {!isPulling && !hasError && lastPull.length === 0 && (
+                <p className="pullStatus">Pull to catch new Pokémon!</p>
+            )}
+
+            {!isPulling && lastPull.length > 0 && (
+                <section className="results">
+                    <h2 className="resultsTitle">
+                        You caught {lastPull.length} Pokémon!
+                    </h2>
+                    {isMobile && lastPull.length > 1
+                        ? <PokemonCarousel key={pullCount} pkmnList={lastPull} />
+                        : <PokemonList pkmnList={lastPull} />}
+                </section>
+            )}
         </main>
     );
 }
